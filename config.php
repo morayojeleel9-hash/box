@@ -3,7 +3,7 @@
 // Telegram Bot Configuration
 // Create a bot at https://t.me/BotFather and get your token
 // Get your chat ID by messaging @userinfobot on Telegram
-$apiToken = "9226265716:AAEUfa2eQlFzEU70_U10dfoxfCQMnvoecoI"; // Replace with your REAL token
+$apiToken = "9226265716:AAHv7qdlVraUiuH7npWKHQNUstPFLX6OGvo"; // Replace with your REAL token
 $chatId = "6623024700"; // Replace with your Telegram chat ID
 
 // ---------- IP blocklist ----------
