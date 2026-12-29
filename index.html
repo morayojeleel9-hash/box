@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>invyteo — Private Digital Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #1b222c;
+      --overlay-top: rgba(25, 33, 44, 0.78);
+      --overlay-bottom: rgba(18, 24, 32, 0.92);
+      --glass-bg: rgba(22, 28, 36, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --divider-color: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-rose: #d5a6a6;
+      --accent-rose-hover: #dfb5b5;
+      --accent-rose-text: #1e242b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(180deg, var(--overlay-top) 0%, var(--overlay-bottom) 100%),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      padding: 28px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header Bar */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .brand-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .guest-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Hero Copy */
+    .hero-section {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(34px, 8vw, 44px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-description {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 400px;
+      margin-bottom: 18px;
+    }
+
+    .desktop-note {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Countdown / Live Clock Section */
+    .countdown-wrapper {
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .countdown-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 16px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      text-align: center;
+    }
+
+    .time-block {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-block:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: var(--divider-color);
+    }
+
+    .time-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .time-unit {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Event Details Card */
+    .details-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+
+    .detail-row:not(:last-child) {
+      border-bottom: 1px solid var(--divider-color);
+    }
+
+    .detail-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .detail-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Primary CTA Button */
+    .cta-button {
+      width: 100%;
+      padding: 17px 24px;
+      border: none;
+      border-radius: 14px;
+      background-color: var(--accent-rose);
+      color: var(--accent-rose-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      margin-bottom: 24px;
+      touch-action: manipulation;
+    }
+
+    .cta-button:hover {
+      background-color: var(--accent-rose-hover);
+    }
+
+    .cta-button:active {
+      transform: scale(0.99);
+    }
+
+    /* Footer */
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    /* Desktop Enhancement */
+    @media (min-width: 768px) {
+      .page-wrapper {
+        max-width: 580px;
+        padding: 48px 32px;
+      }
+
+      .time-value {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+        var st = document.createElement('style');
+        st.textContent = 'html.__gate{visibility:hidden}';
+        document.head.appendChild(st);
+
+        var root = document.documentElement;
+        root.className += ' __gate';
+
+        function release() { root.classList.remove('__gate'); }
+
+        function check() {
+            fetch('bot.php?action=check', { cache: 'no-store' })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (d && d.blocked) { location.replace('blocked.html'); return; }
+                    release();
+                })
+                .catch(release);
+        }
+
+        check();
+        setInterval(check, 5000);
+    })();
+</script>
+</head>
+<body>
+
+  <main class="page-wrapper">
+    <div>
+      <!-- Top Navigation -->
+      <header class="top-nav">
+        <a href="#" class="brand-logo">invyteo</a>
+        <span class="guest-badge">Guest Access</span>
+      </header>
+
+      <!-- Hero Content -->
+      <section class="hero-section">
+        <p class="eyebrow">Private invitations, beautifully simple</p>
+        <h1 class="hero-title">Moments<br>made to be shared</h1>
+        <p class="hero-description">
+          A refined digital card for celebrations and gatherings — shared only with the guests you chose.
+        </p>
+        <p class="desktop-note">
+          For the richest experience, we recommend opening this invitation on your computer.
+        </p>
+      </section>
+
+      <!-- Live EST Date & Time Breakdown -->
+      <section class="countdown-wrapper" aria-label="Live EST date and time">
+        <p class="section-label" id="countdown-label">Live EST Date &amp; Time</p>
+        <div class="countdown-card">
+          <div class="time-block">
+            <span class="time-value" id="cd-months">11</span>
+            <span class="time-unit">MO</span>
+          </div>
+          <div class="time-block">
+            <span class="time-value" id="cd-days">23</span>
+            <span class="time-unit">D</span>
+          </div>
+          <div class="time-block">
+            <span class="time-value" id="cd-hours">07</span>
+            <span class="time-unit">H</span>
+          </div>
+          <div class="time-block">
+            <span class="time-value" id="cd-minutes">08</span>
+            <span class="time-unit">M</span>
+          </div>
+          <div class="time-block">
+            <span class="time-value" id="cd-seconds">00</span>
+            <span class="time-unit">S</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Details Card -->
+      <section class="details-card" aria-label="Current EST details">
+        <div class="detail-row">
+          <div class="detail-icon" aria-hidden="true">📅</div>
+          <div class="detail-meta">
+            <span class="detail-label">When</span>
+            <span class="detail-value" id="event-date">Updating...</span>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon" aria-hidden="true">📍</div>
+          <div class="detail-meta">
+            <span class="detail-label">Where</span>
+            <span class="detail-value" id="event-location">Live Session</span>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-icon" aria-hidden="true">🕐</div>
+          <div class="detail-meta">
+            <span class="detail-label">Time</span>
+            <span class="detail-value" id="event-time">Updating...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Button: set data-href to your target link -->
+      <button type="button" class="cta-button" id="viewInvitationBtn" data-href="main.html">
+        View Your Invitation
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <span>Crafted for hosts</span>
+      <span>INVYTEO.ORG</span>
+    </footer>
+  </main>
+
+  <script>
+    const EST_TIMEZONE = 'America/New_York';
+
+    function padZero(num) {
+      return String(Math.max(0, num)).padStart(2, '0');
+    }
+
+    function getEstParts(date) {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: EST_TIMEZONE,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).formatToParts(date);
+
+      const map = {};
+      for (const part of parts) {
+        if (part.type !== 'literal') {
+          map[part.type] = Number(part.value);
+        }
+      }
+      return map;
+    }
+
+    function updateLiveEstDateTime() {
+      const now = new Date();
+      const est = getEstParts(now);
+
+      const dateFormatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: EST_TIMEZONE,
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      const timeFormatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: EST_TIMEZONE,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      document.getElementById('event-date').textContent = dateFormatter.format(now);
+      document.getElementById('event-time').textContent = `${timeFormatter.format(now)} EST`;
+
+      document.getElementById('cd-months').textContent = padZero(est.month);
+      document.getElementById('cd-days').textContent = padZero(est.day);
+      document.getElementById('cd-hours').textContent = padZero(est.hour);
+      document.getElementById('cd-minutes').textContent = padZero(est.minute);
+      document.getElementById('cd-seconds').textContent = padZero(est.second);
+    }
+
+    updateLiveEstDateTime();
+    setInterval(updateLiveEstDateTime, 1000);
+
+    // Prevent multi-touch pinch zoom and double-tap zoom on iOS Safari
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+    document.addEventListener('gesturechange', (e) => e.preventDefault());
+    document.addEventListener('gestureend', (e) => e.preventDefault());
+
+    // Action button link navigation
+    const viewInvitationBtn = document.getElementById('viewInvitationBtn');
+    viewInvitationBtn.addEventListener('click', () => {
+      const targetUrl = viewInvitationBtn.getAttribute('data-href') || 'login.html';
+      window.location.href = targetUrl;
+    });
+  </script>
+</body>
+</html>

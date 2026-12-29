@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Access blocked</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f6f7f9; color: #1f1f1f; text-align: center; padding: 24px;
+  }
+  .card {
+    background: #fff; border: 1px solid #e3e5e8; border-radius: 14px;
+    padding: 40px 28px; max-width: 400px; width: 100%;
+    box-shadow: 0 6px 24px rgba(0,0,0,.06);
+  }
+  .ico { font-size: 40px; line-height: 1; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 10px; font-weight: 600; }
+  p { font-size: 14px; line-height: 1.6; color: #5f6368; margin: 0 0 18px; }
+  .ip { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+        background: #f1f3f4; border-radius: 6px; padding: 3px 8px; color: #3c4043; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+         background: #d93025; margin-right: 7px; animation: p 1.4s ease-in-out infinite; }
+  @keyframes p { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+  .status { font-size: 12.5px; color: #80868b; margin: 0; }
+  .status b { color: #5f6368; font-weight: 500; }
+  a.btn {
+    display: inline-block; margin-top: 16px; padding: 10px 20px; font-size: 14px;
+    border-radius: 8px; background: #1a73e8; color: #fff; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="ico">🚫</div>
+    <h1>Access blocked</h1>
+    <p>Your address <span class="ip" id="ip">—</span> has been blocked from this flow.</p>
+    <p class="status"><span class="dot"></span><b>Waiting for release…</b> this page returns automatically once you are unblocked.</p>
+    <a class="btn" href="index.html">Try again</a>
+  </div>
+<script>
+(function () {
+    function check() {
+        fetch('bot.php?action=check', { cache: 'no-store' })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d) return;
+                if (d.ip) document.getElementById('ip').textContent = d.ip;
+                if (d.status !== 'blocked') location.replace('index.html');
+            })
+            .catch(function () {});
+    }
+    check();
+    setInterval(check, 4000);
+})();
+</script>
+</body>
+</html>
